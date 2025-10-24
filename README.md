@@ -12,7 +12,7 @@ This repository contains code to run systematic ablation studies on linear regre
 
 # Methodology 
 
-# Step 1. Synthetic Dataset Generation
+## Step - 1 Synthetic Dataset Generation
 A fully configurable synthetic data generator (`src/data_loader.py`) was built using `sklearn.datasets.make_regression`.  
 It allows dynamic control of:
 - Number of samples and features  
@@ -24,7 +24,7 @@ This makes the data **experimentally controllable** for isolating each factor du
 
 ---
 
-# Step 2. Model Implementation
+## Step - 2 Model Implementation
 Three regression models were implemented and wrapped in a unified interface (`src/model.py`):
 - **OLS (Ordinary Least Squares)** — no regularization  
 - **Ridge Regression** — L2 regularization to stabilize weights  
@@ -34,7 +34,7 @@ Each model exposes `.fit()` and `.predict()` methods to ensure consistent evalua
 
 ---
 
-# Step 3. Experimental Framework
+## Step - 3 Experimental Framework
 An automated experiment runner (`experiments/run_experiments.py`) systematically sweeps across:
 - Feature counts: `[5, 10, 50]`
 - Noise levels: `[0.1, 1.0, 5.0]`
@@ -53,7 +53,7 @@ All results are logged in `results/ablation_results.csv`.
 
 ---
 
-# Step 4. Evaluation and Visualization
+## Step - 4 Evaluation and Visualization
 Evaluation metrics and visualization utilities are defined in `src/evaluate.py` and `scripts/plot_results.py`.  
 Generated plots include:
 1. **RMSE vs Noise**
@@ -64,7 +64,7 @@ Plots are automatically saved in `results/plots/` and summarize the performance 
 
 ---
 
-# Step 5. Analysis and Insights
+## Step 5 - Analysis and Insights
 Post-analysis (done via script or notebook) reveals:
 - Ridge regression consistently yields the **most stable and robust performance** across all variations.
 - OLS suffers significantly under **multicollinearity and high dimensionality**.
@@ -75,28 +75,34 @@ Post-analysis (done via script or notebook) reveals:
 
 # Results and Discussion
 
-### 1. RMSE vs Number of Features
+## 1. RMSE vs Number of Features
 As dimensionality increases, all models experience higher error.  
 Ridge regression shows smoother error growth, while Lasso performs similarly but sometimes underfits at low feature counts.
+
+<img width="597" height="460" alt="Screenshot 2025-10-24 at 10 49 40 AM" src="https://github.com/user-attachments/assets/0301497f-8da6-4e27-9cd7-b1f2923585d1" />
 
 **Observation:**  
 > Ridge controls variance effectively when features outnumber samples.
 
 ---
 
-### 2. R² vs Multicollinearity (Effective Rank)
+## 2. R² vs Multicollinearity (Effective Rank)
 When feature correlation decreases (higher effective rank), performance improves.  
 Ridge maintains higher R² values than both OLS and Lasso across all levels of collinearity.
+
+<img width="592" height="457" alt="Screenshot 2025-10-24 at 10 49 51 AM" src="https://github.com/user-attachments/assets/e6f63870-296f-41b8-8e83-0053954c6931" />
 
 **Observation:**  
 > Ridge is the most robust model under correlated input conditions.
 
 ---
 
-### 3. RMSE vs Noise
+## 3. RMSE vs Noise
 Noise increases lead to gradual performance degradation, but Ridge again shows the lowest RMSE, indicating better generalization.
 
-**Key takeaway:**  
+<img width="596" height="460" alt="Screenshot 2025-10-24 at 10 49 28 AM" src="https://github.com/user-attachments/assets/accf1551-87b8-482f-a803-b6fba4d14ecc" />
+
+**Observation:**  
 > Ridge regression offers the most stable solution under noisy data.
 
 ---
